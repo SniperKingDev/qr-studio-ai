@@ -20,3 +20,10 @@ class QRRequest(BaseModel):
     data: QRText
     fill_color: HexColor = "#000000"
     back_color: HexColor = "#ffffff"
+
+
+class StyleRequest(BaseModel):
+    """Demande d'un QR code avec un style décrit en texte."""
+
+    data: QRText
+    description: QRText

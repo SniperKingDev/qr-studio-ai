@@ -47,7 +47,7 @@ const Home = () => {
         <input
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Ton style, ex : néon rose"
+          placeholder="Ton style, ex : néon rose etc.."
           maxLength={300}
           required
         />

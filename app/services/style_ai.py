@@ -47,3 +47,4 @@ def suggest_style(description: str) -> Style:
 
     # Ne jamais faire confiance à la réponse : on la valide
     return Style.model_validate_json(response.text)
+#projet fais à 14ans avec claude AI

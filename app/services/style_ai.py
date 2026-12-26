@@ -7,15 +7,18 @@ from pydantic import BaseModel
 from app.config import LLM_API_KEY
 from app.schemas import HexColor
 
-MODEL = "gemini-3.6-flash"
+MODEL = "gemini-3.5-flash-lite"
 
 # Consignes données à l'IA
 INSTRUCTIONS = (
     "Choisis les couleurs d'un QR code selon le style demandé. "
-    "fill_color (les carrés) doit être très foncé et back_color "
-    "(le fond) très clair, pour que le code reste scannable."
+    "fill_color (les carrés) doit toujours être foncé et "
+    "back_color (le fond) clair, avec un fort contraste. "
+    "Si la couleur demandée est foncée (bleu, vert, rouge, violet), "
+    "utilise-la pour fill_color. Si elle est claire (jaune, rose "
+    "pâle, bleu ciel), utilise-la pour back_color et choisis "
+    "un fill_color très foncé assorti."
 )
-
 
 class Style(BaseModel):
     """Couleurs proposées par l'IA."""
@@ -26,7 +29,11 @@ class Style(BaseModel):
 
 def suggest_style(description: str) -> Style:
     """Demande à l'IA des couleurs correspondant à la description."""
-    client = genai.Client(api_key=LLM_API_KEY)
+    client = genai.Client(
+        api_key=LLM_API_KEY,
+        # Abandonne après 15 secondes (valeur en millisecondes)
+        http_options=types.HttpOptions(timeout=15_000),
+    )
 
     # La réponse doit être en JSON et respecter notre format
     config = types.GenerateContentConfig(

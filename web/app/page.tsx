@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 const Home = () => {
   const [data, setData] = useState("");
   const [description, setDescription] = useState("");
-  const [image, setImage] = useState("");
+  const [image, setImage] = useState("/qr-exemple.png");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
